@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lina - Resumo Médico</title>
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .avatar {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #ec4899, #f472b6);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .subtitle {
+      color: #888;
+      font-size: 14px;
+    }
+    
+    .blood-type {
+      display: inline-block;
+      background: #EF4444;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    
+    /* Info Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    
+    .info-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+    }
+    
+    .info-card .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #10B981;
+    }
+    
+    .info-card .label {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+    
+    /* Section */
+    .section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .section h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #10B981;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .section p {
+      font-size: 14px;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+    
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+    
+    /* Status Badge */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .status.stable {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+    }
+    
+    .status.monitoring {
+      background: rgba(245, 158, 11, 0.15);
+      color: #F59E0B;
+    }
+    
+    .status.critical {
+      background: rgba(239, 68, 68, 0.15);
+      color: #EF4444;
+    }
+    
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 25px;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -21px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      background: #10B981;
+      border-radius: 50%;
+    }
+    
+    .timeline-item.pending::before {
+      background: #F59E0B;
+    }
+    
+    .timeline-date {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    
+    .timeline-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .timeline-desc {
+      font-size: 13px;
+      color: #aaa;
+    }
+    
+    /* Exam List */
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .exam-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+    }
+    
+    .exam-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .exam-result {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    .exam-result.normal { color: #10B981; }
+    .exam-result.high { color: #EF4444; }
+    .exam-result.low { color: #F59E0B; }
+    .exam-result.pending { color: #888; }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #666;
+      font-size: 12px;
+    }
+    
+    .footer a {
+      color: #10B981;
+      text-decoration: none;
+    }
+    
+    .update-time {
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 20px;
+    }
+    
+    /* Prognosis */
+    .prognosis {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    
+    .prognosis h2 {
+      color: #10B981;
+    }
+    
+    .highlight {
+      color: #10B981;
+      font-weight: 600;
+    }
+    
+    .warning-text {
+      color: #F59E0B;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="avatar">👶</div>
+      <h1>Lina Deomedes Kriger</h1>
+      <p class="subtitle">Nascida em 11/02/2026</p>
+      <span class="blood-type">AB+</span>
+    </div>
+    
+    <!-- Update Time -->
+    <div class="update-time">
+      📅 Última atualização: <strong>20 de fevereiro de 2026</strong>
+    </div>
+    
+    <!-- Info Cards -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="value">9</div>
+        <div class="label">Dias de vida</div>
+      </div>
+      <div class="info-card">
+        <div class="value">UTI</div>
+        <div class="label">Localização</div>
+      </div>
+      <div class="info-card">
+        <div class="value">👁️</div>
+        <div class="label">Monitorada</div>
+      </div>
+    </div>
+    
+    <!-- Status -->
+    <div class="section">
+      <span class="status monitoring">⏳ Em investigação</span>
+      <h2>📋 Situação Atual</h2>
+      <p>Lina está internada na UTI Neonatal para <strong>investigação diagnóstica</strong>. A principal hipótese em análise é a <strong>Síndrome de Guillain-Barré (GBS)</strong>.</p>
+      <p>Ela está estável, sendo monitorada 24h pela equipe médica, e recebendo todo o suporte necessário.</p>
+    </div>
+    
+    <!-- O que é GBS -->
+    <div class="section">
+      <h2>❓ O que é GBS?</h2>
+      <p>A Síndrome de Guillain-Barré é uma condição rara onde o sistema imunológico ataca temporariamente os nervos. Em recém-nascidos, pode afetar movimentos e reflexos.</p>
+      <p><strong>Importante:</strong> A maioria dos casos tem <span class="highlight">recuperação completa</span> com o tratamento adequado.</p>
+    </div>
+    
+    <!-- Exames Principais -->
+    <div class="section">
+      <h2>🔬 Exames Principais</h2>
+      <div class="exam-list">
+        <div class="exam-item">
+          <span class="exam-name">Hemograma</span>
+          <span class="exam-result normal">✓ Normal</span>
+        </div>
+        <div class="exam-item">
+          <span class="exam-name">PCR (Inflamação)</span>
+          <span class="exam-result normal">✓ Normal</span>
+        </div>
+        <div class="exam-item">
+          <span class="exam-name">Gasometria</span>
+          <span class="exam-result normal">✓ Normal</span>
+        </div>
+        <div class="exam-item">
+          <span class="exam-name">Glicose</span>
+          <span class="exam-result normal">✓ Normal</span>
+        </div>
+        <div class="exam-item">
+          <span class="exam-name">Líquor</span>
+          <span class="exam-result pending">⏳ Aguardando</span>
+        </div>
+        <div class="exam-item">
+          <span class="exam-name">Urocultura</span>
+          <span class="exam-result pending">⏳ Aguardando</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Prognóstico -->
+    <div class="section prognosis">
+      <h2>🌟 Prognóstico</h2>
+      <p>Se confirmada a GBS, o prognóstico é <span class="highlight">favorável</span>. Em recém-nascidos, a recuperação costuma ser completa com o tratamento correto.</p>
+      <p>O tratamento pode incluir imunoglobulina intravenosa (IVIG) e fisioterapia, com acompanhamento neurológico.</p>
+      <p>A equipe médica está otimista e acompanhando de perto a evolução da Lina. 💪</p>
+    </div>
+    
+    <!-- Timeline -->
+    <div class="section">
+      <h2>📅 Linha do Tempo</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">11/02/2026</div>
+          <div class="timeline-title">Nascimento</div>
+          <div class="timeline-desc">Lina nasceu saudável</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">12/02/2026</div>
+          <div class="timeline-title">Primeiros exames</div>
+          <div class="timeline-desc">Tipo sanguíneo AB+ confirmado</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">18/02/2026</div>
+          <div class="timeline-title">Coleta de Líquor</div>
+          <div class="timeline-desc">Exame para investigação neurológica</div>
+        </div>
+        <div class="timeline-item pending">
+          <div class="timeline-date">24/02/2026</div>
+          <div class="timeline-title">Previsão: Resultado Líquor</div>
+          <div class="timeline-desc">Aguardando liberação</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Como ajudar -->
+    <div class="section">
+      <h2>💝 Como Ajudar</h2>
+      <p>Neste momento, o mais importante é <strong>enviar boas energias e orações</strong> para a Lina e a família.</p>
+      <p>A família agradece o carinho e as mensagens de apoio! 🙏</p>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      <p>Página criada com 💜 para manter família e amigos informados</p>
+      <p style="margin-top: 10px;">Dúvidas? Fale com Ilan ou Flávia</p>
+    </div>
+  </div>
+</body>
+</html>
